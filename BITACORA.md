@@ -2,3 +2,4 @@
 ## 2026-11-25 - 05-taller1
 - Aprendizaje: funciones variádicas (...float64), paso de slices con notas..., resultados con nombre y return solo, y comprobación de errores centinela con errors.Is.
 - Detalle técnico: usar menor y mayor evita sombrear las funciones integradas min y max de Go.
+- 2026-12-02 | 04-taller2: inicié el módulo y validé los argumentos de línea de comandos.
