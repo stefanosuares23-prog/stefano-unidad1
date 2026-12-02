@@ -26,4 +26,5 @@ Calculadora de línea de comandos (`calc <a> <operador> <b>`) que valida argumen
 En muchas terminales, un `*` sin comillas se expande como comodín con los nombres de archivos de la carpeta antes de pasar argumentos al programa, mientras que `x` no requiere comillas. Aceptar `"x"` en `case "x", "*":` facilita escribir multiplicaciones sin depender de comillas.
 
 ### b) ¿Por qué se comprueba b == 0 antes de dividir? ¿Qué crees que imprimiría tu programa si quitaras esa comprobación y ejecutaras calc 9 / 0?
-Comprobar `if b == 0` dentro de `case "/"` permite interceptar la división entre cero, escribir `error: división por cero` en `stderr` y salir con código `1`. Sin esa comprobación, dividir un `float64` entre `0` en Go produce `+Inf` (`9 / 0 = +Inf`) y termina con código `0`.
+En mi `main.go`, dentro de `case "/"` del `switch op := os.Args[2]; op`, reviso `if b == 0` antes de calcular `r = a / b` para evitar que el programa reporte un resultado inválido como éxito; en su lugar escribe `error: división por cero` en `os.Stderr` y termina con `os.Exit(1)`. Si quitara esa comprobación y ejecutara `calc 9 / 0`, la operación `9 / 0` con `float64` en Go imprimiría `9 / 0 = +Inf` y terminaría con código `0`.
+
