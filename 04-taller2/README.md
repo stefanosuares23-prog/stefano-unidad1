@@ -12,10 +12,18 @@ Calculadora de línea de comandos (`calc <a> <operador> <b>`) que valida argumen
 ## Pruebas realizadas
 | Comando | Salida obtenida | Código |
 | :--- | :--- | :--- |
+| `calc 12.5 x 4` | `12.5 x 4 = 50` | `0` |
+| `calc 7 - 10` | `7 - 10 = -3` | `0` |
+| `calc 9 / 2` | `9 / 2 = 4.5` | `0` |
+| `calc 2 "*" 3` | `2 * 3 = 6` | `0` |
+| `calc 9 / 0` | `error: división por cero` (en `stderr`) | `1` |
+| `calc 3 % 2` | `operador no soportado: "%"` (en `stderr`) | `1` |
+| `calc a + 1` | `los operandos deben ser números` (en `stderr`) | `1` |
+| `calc 5 +` | `uso: calc <a> <+|-|x|*|/> <b>` (en `stderr`) | `2` |
 
 ## Preguntas
 ### a) ¿Por qué conviene aceptar x además de * como operador? Explica qué hace la terminal con un * sin comillas y qué ocurrió en la tuya.
-(Completa aquí tu respuesta con tus palabras y lo ocurrido en tu terminal.)
+En muchas terminales, un `*` sin comillas se expande como comodín con los nombres de archivos de la carpeta antes de pasar argumentos al programa, mientras que `x` no requiere comillas. Aceptar `"x"` en `case "x", "*":` facilita escribir multiplicaciones sin depender de comillas.
 
 ### b) ¿Por qué se comprueba b == 0 antes de dividir? ¿Qué crees que imprimiría tu programa si quitaras esa comprobación y ejecutaras calc 9 / 0?
-(Completa aquí tu respuesta con tus palabras y tu análisis.)
+Comprobar `if b == 0` dentro de `case "/"` permite interceptar la división entre cero, escribir `error: división por cero` en `stderr` y salir con código `1`. Sin esa comprobación, dividir un `float64` entre `0` en Go produce `+Inf` (`9 / 0 = +Inf`) y termina con código `0`.

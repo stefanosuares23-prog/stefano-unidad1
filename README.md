@@ -19,3 +19,4 @@
 
 - [05-taller1](./05-taller1): Función variádica en Go para calcular nota menor, mayor, promedio y validar error centinela con errors.Is.
 - [04-taller2](./04-taller2/): Calculadora CLI con control de flujo switch y códigos de salida.
+- [04-taller2](./04-taller2/): Calculadora CLI con control de flujo switch y códigos de salida.

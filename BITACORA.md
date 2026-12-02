@@ -4,3 +4,4 @@
 - Detalle técnico: usar menor y mayor evita sombrear las funciones integradas min y max de Go.
 - 2026-12-02 | 04-taller2: inicié el módulo y validé los argumentos de línea de comandos.
 - 2026-12-02 | 04-taller2: implementé las cuatro operaciones, control de división por cero y probé los 8 casos.
+- 2026-12-02 | 04-taller2: implementé la calculadora CLI con switch, validación en stderr, códigos de salida (0, 1 y 2) y probé los 8 casos.
