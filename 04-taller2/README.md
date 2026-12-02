@@ -28,3 +28,4 @@ En muchas terminales, un `*` sin comillas se expande como comodín con los nombr
 ### b) ¿Por qué se comprueba b == 0 antes de dividir? ¿Qué crees que imprimiría tu programa si quitaras esa comprobación y ejecutaras calc 9 / 0?
 En mi `main.go`, dentro de `case "/"` del `switch op := os.Args[2]; op`, reviso `if b == 0` antes de calcular `r = a / b` para evitar que el programa reporte un resultado inválido como éxito; en su lugar escribe `error: división por cero` en `os.Stderr` y termina con `os.Exit(1)`. Si quitara esa comprobación y ejecutara `calc 9 / 0`, la operación `9 / 0` con `float64` en Go imprimiría `9 / 0 = +Inf` y terminaría con código `0`.
 
+
