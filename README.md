@@ -22,3 +22,6 @@
 - [04-taller2](./04-taller2/): Calculadora CLI con control de flujo switch y códigos de salida.
 
 - [07-taller1](./07-taller1/): Structs Autor y Libro y creacion inicial.
+
+## 08-tarea1
+Diagrama de clases VET-NEXUS G1 (Atencion clinica): `08-tarea1/suarez-stefano-G1.puml`.
