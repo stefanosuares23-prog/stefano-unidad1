@@ -1,0 +1,104 @@
+@startuml
+' Grupo: G1
+' Autor: Stefano Suarez
+' Sistema: VET-NEXUS - Atencion clinica
+title Diagrama de clases - VET-NEXUS G1 Atencion clinica
+
+skinparam classAttributeIconSize 0
+
+' --- Enumeraciones ---
+enum EstadoOperacion <<enumeration>> {
+  PENDIENTE
+  CONFIRMADA
+  CONFLICTO
+}
+
+enum EstadoCita <<enumeration>> {
+  PROGRAMADA
+  ATENDIDA
+  CANCELADA
+}
+
+' --- Clases (structs de Go) ---
+class Tutor {
+  + ID: string
+  + Alias: string
+}
+
+class Mascota {
+  + ID: string
+  + Alias: string
+  + Especie: string
+}
+
+class Cita {
+  + ID: string
+  + Sede: string
+  + Fecha: time.Time
+  + Estado: EstadoCita
+  + CambiarEstado(nuevo: EstadoCita): error
+}
+
+class AtencionEvent {
+  + EventID: string
+  + Nota: string
+  + Actor: string
+  + FechaUTC: time.Time
+  + Version: int
+  + Estado: EstadoOperacion
+}
+
+' --- Interfaces de Go ---
+interface AtencionRepository {
+  + SaveEvent(e: AtencionEvent): error
+  + ListByPet(mascotaID: string): AtencionEvent[]
+  + EventExists(eventID: string): bool
+}
+
+interface SyncTransport {
+  + SendBatch(eventos: AtencionEvent[]): error
+  + AckBatch(ids: string[]): error
+  + MarkConflict(eventID: string): error
+}
+
+' --- Implementaciones concretas de las interfaces ---
+class RepositorioAtencionLocal {
+  + SaveEvent(e: AtencionEvent): error
+  + ListByPet(mascotaID: string): AtencionEvent[]
+  + EventExists(eventID: string): bool
+}
+
+class TransporteSyncEntreSedes {
+  + SendBatch(eventos: AtencionEvent[]): error
+  + AckBatch(ids: string[]): error
+  + MarkConflict(eventID: string): error
+}
+
+' --- Relaciones por ID ajeno (asociaciones con multiplicidad y etiqueta) ---
+Tutor "1" -- "0..*" Mascota : registra
+Mascota "1" -- "0..*" Cita : agenda
+Cita "1" -- "0..*" AtencionEvent : genera
+
+' --- Conexiones a enumeraciones ---
+Cita ..> EstadoCita : usa estado
+AtencionEvent ..> EstadoOperacion : usa estado
+
+' --- Realizaciones de interfaces (Go no usa herencia de clases) ---
+RepositorioAtencionLocal ..|> AtencionRepository
+TransporteSyncEntreSedes ..|> SyncTransport
+
+' --- Justificaciones requeridas ---
+' 1. Composicion vs. asociacion: En el modelo minimo de G1 no se define un slice
+'    contenido tipo "[]AtencionEvent" dentro de otro struct (a diferencia de Eventos []EventoOutbox
+'    en G2), sino referencias por ID ajeno (TutorID, MascotaID, CitaID). Por ello se usan
+'    asociaciones (--) en lugar de composiciones (*--), manteniendo el historial de eventos
+'    como registros anexados asociados a una cita.
+' 2. Multiplicidad concreta: Se eligio "1" a "0..*" entre Tutor y Mascota (y analogamente
+'    entre Mascota y Cita, y Cita y AtencionEvent) porque un tutor puede tener cero o varias
+'    mascotas registradas, pero cada mascota pertenece a un unico tutor en este modelo.
+' 3. Campos ID ajenos fuera de atributos: TutorID, MascotaID y CitaID no se dibujan como
+'    atributos dentro de las clases Mascota, Cita y AtencionEvent porque representan enlaces
+'    entre entidades del dominio y se expresan mediante relaciones con multiplicidad y etiqueta,
+'    conservando unicamente el identificador propio de cada clase (ID o EventID).
+
+@enduml
